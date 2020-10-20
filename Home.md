@@ -2,51 +2,37 @@
 
 Here I will document the versions of the languages / libraries / frameworks used, as well as their installation instructions.
 
-## GNU GCC
-* Version: 8.2.0
-
-## Intel MKL
-* Version: 19.0
+## Requirements
+* GNU GCC: 8.2.0
+* Intel MKL: 19.0
+* CMake: 3.13.2
 
 ## Pre-configuration
 Add the following lines to `${HOME}/.zshrc`:
 
 ``` bash
-export LOCAL_INSTALL_DIR=${HOME}/.local
-export LD_LIBRARY_PATH=${LOCAL_INSTALL_DIR}:${LD_LIBRARY_PATH}
-export PATH=${LOCAL_INSTALL_DIR}/bin:${PATH}
-
-module purge
-module load DEVELOP
-module load gcc/8
-module load LIBRARIES
-module load intelmkl/2019
-module load cmake/3.13.2
-
+# Environment variables
 export CC=gcc-8
 export CXX=g++-8
+export LOCAL_INSTALL_DIR=${HOME}/.local
+export PATH=${LOCAL_INSTALL_DIR}/bin:${PATH}
+export LD_LIBRARY_PATH=${LOCAL_INSTALL_DIR}:${LD_LIBRARY_PATH}
 
-alias git="${LOCAL_INSTALL_DIR}/bin/git"
-
+# LAMP specific variables
 export LAMP_EXPERIMENTS=${HOME}/projects/LAMP_benchmark
 export LAMP_REPS=20
-
 export LAMP_m=3000
 export LAMP_k=550
 export LAMP_n=3000
-
 export LAMP_tr_n=80
-
 export LAMP_rhs_small=100
 export LAMP_rhs_large=6000
-
 export LAMP_p_n=1500
-
 export LAMP_OUTPUT_DIR="results/"
 export LAMP_L3_CACHE_SIZE="7500000"
 
 # Octave
-export octave="${INSTALL_DIR}/bin/octave-cli"
+export octave="${LOCAL_INSTALL_DIR}/bin/octave-cli"
 
 # Julia
 export JULIA_DIR=${LOCAL_INSTALL_DIR}/julia
@@ -64,6 +50,15 @@ export MKL_PYTHON=python3
 alias pythoni3="python3"
 ```
 
+RWTH Cluster extras:
+```
+module purge
+module load DEVELOP
+module load gcc/8
+module load LIBRARIES
+module load intelmkl/2019
+module load cmake/3.13.2
+```
 ## Armadillo
 * Version: 9.800.x
 
