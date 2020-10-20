@@ -3,32 +3,119 @@
 Here I will document the versions of the languages / libraries / frameworks used, as well as their installation instructions.
 
 ## GNU GCC
-Version: 8.2.0
+* Version: 8.2.0
 
 ## Intel MKL
-Version: 19.0
+* Version: 19.0
 
 ## Pre-configuration
+``` bash
 export LOCAL_INSTALL_DIR=${HOME}/.local
+```
 
 ## Armadillo
-Version: 9.800.x
+* Version: 9.800.x
 
 Create `build` directory and run:
-```
+``` bash
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$LOCAL_INSTALL_DIR" ..
 ```
 
 Note: This is a template library. Compilation flags added in Makefile of experiments.
 
-*** Eigen
-Version: 3.3.7
+## Eigen
+* Version: 3.3.7
 
 Create `build` directory and run:
-```
+``` bash
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$LOCAL_INSTALL_DIR" ..
 ```
 
 Note: This is a template library. Compilation flags added in Makefile of experiments.
 
+## GNU Octave
+* Version: 5.1.0
 
+Run the following script:
+``` bash
+export CC=gcc-8
+export CXX=g++-8
+export F77=gfortran
+export CFLAGS="-O3 -fPIC -DMKL_LP64 -DM_PI=3.1415926535897932384"
+export FFLAGS="-O3 -fPIC"
+export CPPFLAGS="-I$MKLROOT/include -I$MKLROOT/include/fftw"
+export LDFLAGS="-L$MKLROOT/lib/intel64 -L$MKLROOT/../compiler/lib/intel64"
+export LD_LIBRARY_PATH="$MKLROOT/lib/intel64:$MKLROOT/../compiler/lib/intel64:$LD_LIBRARY_PATH"
+
+./configure --with-blas="-lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -liomp5 -lpthread" --with-lapack="-lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -liomp5 -lpthread" --with-fftw3="-lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -liomp5 -lpthread -lm" --with-fftw3f="-lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -liomp5 -lpthread -lm" --disable-java --prefix="$LOCAL_INSTALL_DIR"
+make install -j 24
+```
+## R
+* Version: 3.6.1
+
+Run the following script:
+``` bash
+module purge
+module load DEVELOP
+module load intel/18.0         
+module load gcc/8              
+
+cd ${LOCAL_INSTALL_DIR}              
+wget https://cran.r-project.org/src/base/R-3/R-3.5.3.tar.gz
+tar xvf R-3.5.3.tar.gz         
+rm R-3.5.3.tar.gz              
+cd R-3.5.3                     
+#sudo apt install build-essential\
+ #zlib1g-dev                     \
+ #libbz2-dev                     \
+ #liblzma-dev                    \
+ #libpcre2-dev                   \
+ #libreadline-dev                \
+ #libpcre3-dev                   \
+ #libcurl4-openssl-dev
+export BLAS_LIBS="-m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -Wl,--start-group -lmkl_sequential -lmkl_core -Wl,--end-group -fopenmp -ldl -lpthread -lm"
+./configure --prefix=${LOCAL_INSTALL_DIR} --with-blas="$BLAS_LIBS" --with-lapack="$BLAS_LIBS" --with-x=no  | grep BLAS
+make -j 16
+make install
+```
+
+### GCC
+
+Run the following script:
+```zsh
+export LDFLAGS="-L$MKLROOT/lib/intel64 -m64"
+export MKL="-L${MKLROOT}/lib/intel64 -Wall -Wl,--no-as-needed -lmkl_intel_lp64 -lmkl_sequential -lmkl_core"
+echo $MKL
+./configure --prefix=${LOCAL_INSTALL_DIR} --with-blas="$MKL" --with-lapack 
+make install -j 24
+```
+
+### ICC
+
+Run the following script:
+```bash
+export CC="icc"
+export CXX="icpc"
+export F77="ifort"
+export FC="ifort"
+export AR="xiar"
+export LD="xild"
+
+export MKL="-lmkl_rt -liomp5 -lpthread"
+echo $MKL
+./configure --prefix=${LOCAL_INSTALL_DIR} --with-blas="$MKL" --with-lapack --enable-R-shlib --with-x=no 
+make install -j 24
+```
+
+## MATLAB
+* Version: 2019a
+
+## Julia
+* Version: 1.1.0
+
+1. Change variable `USE_INTEL_MKL` in file `Make.inc` to 1.
+2. Then just do:
+```
+make -j 24
+make install
+```
