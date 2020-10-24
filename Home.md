@@ -155,10 +155,9 @@ make install -j 24
 
 ## Julia
 * Version: 1.1.0
-
-1. Change variable `USE_INTEL_MKL` in file `Make.inc` to 1.
-2. Then just do:
 ```
-make -j 24
-make install
+git clone https://github.com/JuliaLang/julia.git ${LOCAL_INSTALL_DIR}/julia
+cd ${LOCAL_INSTALL_DIR}/julia
+echo "USE_INTEL_MKL = 1" > $SRC_DIR/julia/Make.user
+make -j 12
 ```
