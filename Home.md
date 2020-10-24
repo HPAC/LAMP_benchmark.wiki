@@ -158,6 +158,6 @@ make install -j 24
 ```
 git clone https://github.com/JuliaLang/julia.git ${LOCAL_INSTALL_DIR}/julia
 cd ${LOCAL_INSTALL_DIR}/julia
-echo "USE_INTEL_MKL = 1" > $SRC_DIR/julia/Make.user
+echo "USE_INTEL_MKL = 1" > ${LOCAL_INSTALL_DIR}/julia/Make.user
 make -j 12
 ```
