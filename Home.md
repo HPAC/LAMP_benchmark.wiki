@@ -52,9 +52,7 @@ alias pythoni3="python3"
 
 RWTH Cluster extras:
 ```
-module purge
-module load DEVELOP
-module load gcc/8
+module switch intel gcc/8
 module load LIBRARIES
 module load intelmkl/2019
 module load cmake/3.13.2
