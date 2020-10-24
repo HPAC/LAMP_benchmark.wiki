@@ -154,10 +154,16 @@ make install -j 24
 * Version: 2019a
 
 ## Julia
-* Version: 1.1.0
+* Version: 1.5.2
+
 ```
+# module switch intel gcc/8
+# module load LIBRARIES
+# module load intelmkl/2019
+
 git clone https://github.com/JuliaLang/julia.git ${LOCAL_INSTALL_DIR}/julia
 cd ${LOCAL_INSTALL_DIR}/julia
+git checkout v1.5.2
 echo "USE_INTEL_MKL = 1" > ${LOCAL_INSTALL_DIR}/julia/Make.user
-make -j 12
+make -j 48
 ```
