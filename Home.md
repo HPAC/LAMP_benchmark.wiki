@@ -5,7 +5,7 @@ Here I will document the versions of the languages / libraries / frameworks used
 ## Requirements
 * GNU GCC: 8.2.0
 * Intel MKL: 19.0
-* CMake: 3.13.2
+* CMake: 3.16.4
 
 ## Pre-configuration
 Add the following lines to `${HOME}/.zshrc`:
