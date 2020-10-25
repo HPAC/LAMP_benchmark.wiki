@@ -104,16 +104,20 @@ export LD_LIBRARY_PATH="$MKLROOT/lib/intel64:$MKLROOT/../compiler/lib/intel64:$L
 make install -j 24
 ```
 ## R
-* Version: 3.6.1
+* Version: 4.0.3
+* Old Version: 3.6.1
+
+``` bash
+wget https://cran.r-project.org/src/base/R-4/R-4.0.3.tar.gz -qO- | tar xvJf - -C ${LOCAL_INSTALL_DIR}/src
+cd ${LOCAL_INSTALL_DIR}/src/R-4.0.3
+```
 
 Run the following script:
 ``` bash
          
 
-cd ${LOCAL_INSTALL_DIR}              
-wget https://cran.r-project.org/src/base/R-3/R-3.5.3.tar.gz
-tar xvf R-3.5.3.tar.gz         
-rm R-3.5.3.tar.gz              
+cd ${LOCAL_INSTALL_DIR}
+wget https://cran.r-project.org/src/base/R-3/R-3.5.3.tar.gz -qO- | tar xvJf - -C ${LOCAL_INSTALL_DIR}/src            
 cd R-3.5.3                     
 #sudo apt install build-essential\
  #zlib1g-dev                     \
