@@ -96,22 +96,25 @@ cd ${LOCAL_INSTALL_DIR}/src/octave-5.2.0
 ```
 
 ``` zsh
-export CC=icc   
-export CXX=icc   
-export F77=ifort   
-export CFLAGS="-O3 -ipo- -std=c99 -fPIC -DMKL_LP64 -DM_PI=3.1415926535897932384"  
-export CPPFLAGS="-I$MKLROOT/include -I$MKLROOT/include/fftw"  
-export LDFLAGS="-L$MKLROOT/lib/intel64 -L$MKLROOT/../compiler/lib/intel64"  
+export CC=gcc
+export CXX=g++
+export F77=gfortran
+export CFLAGS="-O3 -fPIC -std=c99 -DMKL_LP64 -DM_PI=3.1415926535897932384"
+export FFLAGS="-O3 -fPIC"
+export CPPFLAGS="-I$MKLROOT/include -I$MKLROOT/include/fftw"
+export LDFLAGS="-L$MKLROOT/lib/intel64 -L$MKLROOT/../compiler/lib/intel64"
 export LD_LIBRARY_PATH="$MKLROOT/lib/intel64:$MKLROOT/../compiler/lib/intel64:$LD_LIBRARY_PATH"
 
-export MKL="-Wl,--start-group -lmkl_intel_lp64 -lmkl_intel_thread -lmkl_core -Wl,--end-group -liomp5 -lpthread"
+export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lpthread -lm"
 configure --prefix=${LOCAL_INSTALL_DIR} \
           --with-blas="${MKL}" \
           --with-lapack="${MKL}" \
           --with-fftw3="${MKL}" \
           --with-fftw3f="${MKL}" \
           --disable-java
-make install -j 24
+make -j 48
+make check -j 48
+make install
 ```
 ## R
 * Version: 4.0.3
