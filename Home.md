@@ -159,6 +159,7 @@ make install -j 24
 
 ## Julia
 * Version: 1.5.2
+* Old Version: 1.1.0
 
 ```
 git clone https://github.com/JuliaLang/julia.git ${LOCAL_INSTALL_DIR}/julia
