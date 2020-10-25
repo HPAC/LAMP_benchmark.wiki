@@ -55,7 +55,7 @@ RWTH Cluster extras:
 module switch intel gcc/8
 module load LIBRARIES
 module load intelmkl/2019
-module load cmake/3.13.2
+module load cmake/3.16.4
 ```
 ## Armadillo
 * Version: 10.1.x
@@ -114,8 +114,6 @@ cd ${LOCAL_INSTALL_DIR}/src/R-4.0.3
 
 Run the following script:
 ``` bash
-         
-
 cd ${LOCAL_INSTALL_DIR}
 wget https://cran.r-project.org/src/base/R-3/R-3.5.3.tar.gz -qO- | tar xzvf - -C ${LOCAL_INSTALL_DIR}/src            
 cd R-3.5.3                     
@@ -134,11 +132,16 @@ make install
 ```
 
 ### GCC
-
 Run the following script:
 ```zsh
 export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lpthread -lm"
 ./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --enable-threads=posix --with-lapack --with-blas="${MKL}"
+make install -j 24
+```
+#### Single Threaded
+```
+export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm"
+./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --with-lapack --with-blas="${MKL}"
 make install -j 24
 ```
 
