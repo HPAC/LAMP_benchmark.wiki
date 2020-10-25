@@ -138,9 +138,8 @@ export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp6
 make install -j 24
 ```
 
-### ICC
-Run the following script:
-```bash
+#### ICC (Old and untested)
+```zsh
 export CC="icc"
 export CXX="icpc"
 export F77="ifort"
