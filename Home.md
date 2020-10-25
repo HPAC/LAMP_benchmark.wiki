@@ -28,11 +28,12 @@ export LAMP_tr_n=80
 export LAMP_rhs_small=100
 export LAMP_rhs_large=6000
 export LAMP_p_n=1500
-export LAMP_OUTPUT_DIR="results/"
+export LAMP_OUTPUT_DIR="${LAMP_EXPERIMENTS}/results/"
 export LAMP_L3_CACHE_SIZE="7500000"
 
 # Octave
 export octave="${LOCAL_INSTALL_DIR}/bin/octave-cli"
+alias octave="${LOCAL_INSTALL_DIR}/bin/octave-cli"
 
 # Julia
 export JULIA_DIR=${LOCAL_INSTALL_DIR}/julia
