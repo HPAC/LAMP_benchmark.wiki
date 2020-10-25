@@ -108,7 +108,7 @@ make install -j 24
 * Old Version: 3.6.1
 
 ``` bash
-wget https://cran.r-project.org/src/base/R-4/R-4.0.3.tar.gz -qO- | tar xvJf - -C ${LOCAL_INSTALL_DIR}/src
+wget https://cran.r-project.org/src/base/R-4/R-4.0.3.tar.gz -qO- | tar xzvf - -C ${LOCAL_INSTALL_DIR}/src
 cd ${LOCAL_INSTALL_DIR}/src/R-4.0.3
 ```
 
@@ -117,7 +117,7 @@ Run the following script:
          
 
 cd ${LOCAL_INSTALL_DIR}
-wget https://cran.r-project.org/src/base/R-3/R-3.5.3.tar.gz -qO- | tar xvJf - -C ${LOCAL_INSTALL_DIR}/src            
+wget https://cran.r-project.org/src/base/R-3/R-3.5.3.tar.gz -qO- | tar xzvf - -C ${LOCAL_INSTALL_DIR}/src            
 cd R-3.5.3                     
 #sudo apt install build-essential\
  #zlib1g-dev                     \
