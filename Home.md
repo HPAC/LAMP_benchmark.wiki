@@ -94,16 +94,25 @@ Note: This is a template library. Compilation flags added in Makefile of experim
 wget http://mirrors.kernel.org/gnu/octave/octave-5.2.0.tar.gz -qO- | tar xzvf - -C ${LOCAL_INSTALL_DIR}/src
 cd ${LOCAL_INSTALL_DIR}/src/octave-5.2.0
 ```
+```zsh
+export CC=icc   
+export CXX=icc   
+export F77=ifort   
+export CFLAGS="-O3 -ipo- -std=c99 -fPIC -DMKL_LP64 -DM_PI=3.1415926535897932384"  
+export CPPFLAGS="-I$MKLROOT/include -I$MKLROOT/include/fftw"  
+export LDFLAGS="-L$MKLROOT/lib/intel64 -L$MKLROOT/../compiler/lib/intel64"  
+export LD_LIBRARY_PATH="$MKLROOT/lib/intel64:$MKLROOT/../compiler/lib/intel64:$LD_LIBRARY_PATH"
 
+```
 ``` zsh
-#export CC=gcc-8
-#export CXX=g++-8
-#export F77=gfortran
+export CC=gcc-8
+export CXX=g++-8
+export F77=gfortran
 export CFLAGS="-O3 -fPIC -DMKL_LP64 -DM_PI=3.1415926535897932384"
 export FFLAGS="-O3 -fPIC"
 export CPPFLAGS="-I$MKLROOT/include -I$MKLROOT/include/fftw"
 export LDFLAGS="-L$MKLROOT/lib/intel64 -L$MKLROOT/../compiler/lib/intel64"
-#export LD_LIBRARY_PATH="$MKLROOT/lib/intel64:$MKLROOT/../compiler/lib/intel64:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="$MKLROOT/lib/intel64:$MKLROOT/../compiler/lib/intel64:$LD_LIBRARY_PATH"
 
 export MKL="-lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -liomp5 -lpthread -lm"
 #export MKL="-lmkl_gf_lp64 -lmkl_sequential -lmkl_core -liomp5 -lpthread -lm"
