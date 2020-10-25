@@ -160,28 +160,6 @@ Then, launch `R` for the first time and run:
 install.packages('sets')
 ```
 
-#### Single Threaded
-```zsh
-export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm"
-./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --with-lapack --with-blas="${MKL}"
-make install -j 24
-```
-
-#### ICC (Old and untested)
-```zsh
-export CC="icc"
-export CXX="icpc"
-export F77="ifort"
-export FC="ifort"
-export AR="xiar"
-export LD="xild"
-
-export MKL="-lmkl_rt -liomp5 -lpthread"
-echo $MKL
-./configure --prefix=${LOCAL_INSTALL_DIR} --with-blas="$MKL" --with-lapack --enable-R-shlib --with-x=no 
-make install -j 24
-```
-
 ## MATLAB
 * Version: 2019a
 
