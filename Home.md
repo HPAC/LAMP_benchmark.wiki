@@ -58,21 +58,30 @@ module load intelmkl/2019
 module load cmake/3.13.2
 ```
 ## Armadillo
-* Version: 9.800.x
+* Version: 10.1.x
+* Old Version: 9.800.x
 
 Create `build` directory and run:
-``` bash
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$LOCAL_INSTALL_DIR" ..
+``` zsh
+git clone  git clone https://gitlab.com/conradsnicta/armadillo-code.git ${LOCAL_INSTALL_DIR}/src/armadillo
+cd ${LOCAL_INSTALL_DIR}/src/armadillo && mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${LOCAL_INSTALL_DIR}" ..
+make install -j 48
 ```
 
 Note: This is a template library. Compilation flags added in Makefile of experiments.
 
 ## Eigen
-* Version: 3.3.7
+* Version: 3.3.8
+* Old Version: 3.3.7
 
 Create `build` directory and run:
 ``` bash
+git clone https://gitlab.com/libeigen/eigen.git ${LOCAL_INSTALL_DIR}/src/eigen
+cd ${LOCAL_INSTALL_DIR}/src/eigen && mkdir build && cd build
+git checkout 3.3.8
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$LOCAL_INSTALL_DIR" ..
+make install -j 48
 ```
 
 Note: This is a template library. Compilation flags added in Makefile of experiments.
