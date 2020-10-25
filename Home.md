@@ -96,6 +96,7 @@ cd ${LOCAL_INSTALL_DIR}/src/octave-5.2.0
 ```
 
 ``` zsh
+#module switch gcc/8 gcc/7
 export CC=gcc
 export CXX=g++
 export F77=gfortran
