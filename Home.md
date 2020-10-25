@@ -146,6 +146,20 @@ export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp6
 make install -j 24
 ```
 
+### Post Install
+Create file `${HOME}/.Rprofile` with contents
+```
+cat(".Rprofile: Setting UK repository\n")
+r = getOption("repos") # hard code the UK repo for CRAN
+r["CRAN"] = "http://cran.uk.r-project.org"
+options(repos = r)
+rm(r)
+```
+Then, launch `R` for the first time and run:
+```
+install.packages('sets')
+```
+
 #### Single Threaded
 ```zsh
 export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm"
