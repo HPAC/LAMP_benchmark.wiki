@@ -87,10 +87,15 @@ make install -j 48
 Note: This is a template library. Compilation flags added in Makefile of experiments.
 
 ## GNU Octave
-* Version: 5.1.0
+* Version: 5.2.0
+* Old Version: 5.1.0
 
-Run the following script:
-``` bash
+```zsh
+wget http://mirrors.kernel.org/gnu/octave/octave-5.2.0.tar.gz -qO- | tar xzvf - -C ${LOCAL_INSTALL_DIR}/src
+cd ${LOCAL_INSTALL_DIR}/src/octave-5.2.0
+```
+
+``` zsh
 export CC=gcc-8
 export CXX=g++-8
 export F77=gfortran
