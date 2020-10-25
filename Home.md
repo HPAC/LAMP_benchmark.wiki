@@ -109,7 +109,7 @@ configure --prefix=${LOCAL_INSTALL_DIR} \
           --with-blas="${MKL}" \
           --with-lapack="${MKL}" \
           --with-fftw3="${MKL}" \
-          --with-fftw3f="${MKL}" \          
+          --with-fftw3f="${MKL}" \
           --disable-java
 make install -j 24
 ```
