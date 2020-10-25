@@ -12,8 +12,8 @@ Add the following lines to `${HOME}/.zshrc`:
 
 ``` bash
 # Environment variables
-export CC=gcc-8
-export CXX=g++-8
+export CC=gcc
+export CXX=g++
 export LOCAL_INSTALL_DIR=${HOME}/.local
 export PATH=${LOCAL_INSTALL_DIR}/bin:${PATH}
 export LD_LIBRARY_PATH=${LOCAL_INSTALL_DIR}:${LD_LIBRARY_PATH}
