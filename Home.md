@@ -112,27 +112,7 @@ wget https://cran.r-project.org/src/base/R-4/R-4.0.3.tar.gz -qO- | tar xzvf - -C
 cd ${LOCAL_INSTALL_DIR}/src/R-4.0.3
 ```
 
-Run the following script:
-``` bash
-cd ${LOCAL_INSTALL_DIR}
-wget https://cran.r-project.org/src/base/R-3/R-3.5.3.tar.gz -qO- | tar xzvf - -C ${LOCAL_INSTALL_DIR}/src            
-cd R-3.5.3                     
-#sudo apt install build-essential\
- #zlib1g-dev                     \
- #libbz2-dev                     \
- #liblzma-dev                    \
- #libpcre2-dev                   \
- #libreadline-dev                \
- #libpcre3-dev                   \
- #libcurl4-openssl-dev
-export BLAS_LIBS="-m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -Wl,--start-group -lmkl_sequential -lmkl_core -Wl,--end-group -fopenmp -ldl -lpthread -lm"
-./configure --prefix=${LOCAL_INSTALL_DIR} --with-blas="$BLAS_LIBS" --with-lapack="$BLAS_LIBS" --with-x=no  | grep BLAS
-make -j 16
-make install
-```
-
-### GCC
-#### Prerequisites
+### Prerequisites
 ```zsh
 sudo apt install build-essential\
  zlib1g-dev                     \
@@ -143,14 +123,15 @@ sudo apt install build-essential\
  libpcre3-dev                   \
  libcurl4-openssl-dev
 ```
-#### Install
-Run the following script:
+
+### Install
 ```zsh
 export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lpthread -lm"
 ./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --enable-threads=posix --with-lapack --with-blas="${MKL}"
 make install -j 24
 ```
-* Single Threaded
+
+#### Single Threaded
 ```zsh
 export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm"
 ./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --with-lapack --with-blas="${MKL}"
@@ -158,7 +139,6 @@ make install -j 24
 ```
 
 ### ICC
-
 Run the following script:
 ```bash
 export CC="icc"
@@ -181,10 +161,6 @@ make install -j 24
 * Version: 1.5.2
 
 ```
-# module switch intel gcc/8
-# module load LIBRARIES
-# module load intelmkl/2019
-
 git clone https://github.com/JuliaLang/julia.git ${LOCAL_INSTALL_DIR}/julia
 cd ${LOCAL_INSTALL_DIR}/julia
 git checkout v1.5.2
