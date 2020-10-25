@@ -137,10 +137,8 @@ make install
 
 Run the following script:
 ```zsh
-export LDFLAGS="-L$MKLROOT/lib/intel64 -m64"
-export MKL="-L${MKLROOT}/lib/intel64 -Wall -Wl,--no-as-needed -lmkl_intel_lp64 -lmkl_sequential -lmkl_core"
-echo $MKL
-./configure --prefix=${LOCAL_INSTALL_DIR} --with-blas="$MKL" --with-lapack 
+export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lpthread -lm"
+./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --enable-threads=posix --with-lapack --with-blas="${MKL}"
 make install -j 24
 ```
 
