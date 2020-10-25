@@ -132,14 +132,26 @@ make install
 ```
 
 ### GCC
+#### Prerequisites
+```zsh
+sudo apt install build-essential\
+ zlib1g-dev                     \
+ libbz2-dev                     \
+ liblzma-dev                    \
+ libpcre2-dev                   \
+ libreadline-dev                \
+ libpcre3-dev                   \
+ libcurl4-openssl-dev
+```
+#### Install
 Run the following script:
 ```zsh
 export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lpthread -lm"
 ./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --enable-threads=posix --with-lapack --with-blas="${MKL}"
 make install -j 24
 ```
-#### Single Threaded
-```
+* Single Threaded
+```zsh
 export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm"
 ./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --with-lapack --with-blas="${MKL}"
 make install -j 24
