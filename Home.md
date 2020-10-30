@@ -8,7 +8,7 @@ Here I will document the versions of the languages / libraries / frameworks used
 * CMake: 3.16.4
 
 ## Pre-configuration
-Add the following lines to `${HOME}/.zshrc`:
+Add the following lines to `${HOME}/.zshrc.lamp`:
 
 ``` bash
 # Environment variables
@@ -174,3 +174,6 @@ git checkout v1.5.2
 echo "USE_INTEL_MKL = 1" > ${LOCAL_INSTALL_DIR}/julia/Make.user
 make -j 48
 ```
+
+# Extras
+[[RWTH Node 72]]
