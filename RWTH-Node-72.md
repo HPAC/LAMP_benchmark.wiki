@@ -1,7 +1,7 @@
 # Experiment Node
 
 ## Details
-The experiments were run on a node on the RWTH Compute Cluster.
+The experiments were run on node `linuxihdc072` on the RWTH Compute Cluster.
 
 * CPU: 2 x Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz
   * L1d cache:             32K
