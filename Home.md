@@ -144,8 +144,9 @@ sudo apt install build-essential\
 
 ### Install
 ```zsh
-export MKL="-fopenmp -m64 -I$MKLROOT/include -L$MKLROOT/lib/intel64 -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lpthread -lm"
-./configure --prefix=${LOCAL_INSTALL_DIR} --with-x=no --enable-R-shlib --enable-threads=posix --with-lapack --with-blas="${MKL}"
+# source ${MKLROOT}/bin/mklvars.sh intel64
+export MKL="-Wl,--no-as-needed -lmkl_gf_lp64 -Wl,--start-group -lmkl_gnu_thread  -lmkl_core  -Wl,--end-group -fopenmp  -ldl -lpthread -lm"
+./configure --with-blas="$MKL" --with-lapack --prefix=${LOCAL_INSTALL_DIR} -with-x=no
 make install -j 24
 ```
 
