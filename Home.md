@@ -14,6 +14,9 @@ Add the following lines to `${HOME}/.zshrc.lamp`:
 # Environment variables
 export CC=gcc
 export CXX=g++
+export CFLAGS="-O3 -march=native"
+export CXXFLAGS="-O3 -march=native"
+export CPPFLAGS="-O3 -march=native"
 export LOCAL_INSTALL_DIR=${HOME}/.local
 export PATH=${LOCAL_INSTALL_DIR}/bin:${PATH}
 export LD_LIBRARY_PATH=${LOCAL_INSTALL_DIR}:${LD_LIBRARY_PATH}
@@ -101,9 +104,9 @@ cd ${LOCAL_INSTALL_DIR}/src/octave-5.2.0
 export CC=gcc
 export CXX=g++
 export F77=gfortran
-export CFLAGS="-O3 -fPIC -std=c99 -DMKL_LP64 -DM_PI=3.1415926535897932384"
+export CFLAGS="-O3 -march=native -fPIC -std=c99 -DMKL_LP64 -DM_PI=3.1415926535897932384"
 export FFLAGS="-O3 -fPIC"
-export CPPFLAGS="-I$MKLROOT/include -I$MKLROOT/include/fftw"
+export CPPFLAGS="-march=native -I$MKLROOT/include -I$MKLROOT/include/fftw"
 export LDFLAGS="-L$MKLROOT/lib/intel64 -L$MKLROOT/../compiler/lib/intel64"
 export LD_LIBRARY_PATH="$MKLROOT/lib/intel64:$MKLROOT/../compiler/lib/intel64:$LD_LIBRARY_PATH"
 
