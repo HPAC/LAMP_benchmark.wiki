@@ -10,33 +10,6 @@ Here I will document the versions of the languages / libraries / frameworks used
 ## Pre-configuration
 Create a symbolic link `${HOME}/.zshrc.lamp` pointing to `scripts/lamp_env.zsh`.
 
-# Octave
-export octave="${LOCAL_INSTALL_DIR}/bin/octave-cli"
-alias octave="${LOCAL_INSTALL_DIR}/bin/octave-cli"
-
-# Julia
-export JULIA_DIR=${LOCAL_INSTALL_DIR}/julia
-export JULIA=${JULIA_DIR}/julia
-alias julia="${JULIA}"
-
-# R
-export R_SCRIPT=${LOCAL_INSTALL_DIR}/lib64/R/bin/Rscript
-export R_PACK=${LOCAL_INSTALL_DIR}/lib64/R/packages
-export R=${LOCAL_INSTALL_DIR}/lib64/R/bin/R
-alias R="${LOCAL_INSTALL_DIR}/lib64/R/bin/R"
-
-# Python
-export MKL_PYTHON=python3
-alias pythoni3="python3"
-```
-
-RWTH Cluster extras:
-```
-module switch intel gcc/8
-module load LIBRARIES
-module load intelmkl/2019
-module load cmake/3.16.4
-```
 ## Armadillo
 * Version: 10.1.x
 * Old Version: 9.800.x
