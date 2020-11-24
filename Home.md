@@ -8,31 +8,7 @@ Here I will document the versions of the languages / libraries / frameworks used
 * CMake: 3.16.4
 
 ## Pre-configuration
-Add the following lines to `${HOME}/.zshrc.lamp`:
-
-``` bash
-# Environment variables
-export CC=gcc
-export CXX=g++
-export CFLAGS="-O3 -march=native"
-export CXXFLAGS="-O3 -march=native"
-export CPPFLAGS="-O3 -march=native"
-export LOCAL_INSTALL_DIR=${HOME}/.local
-export PATH=${LOCAL_INSTALL_DIR}/bin:${PATH}
-export LD_LIBRARY_PATH=${LOCAL_INSTALL_DIR}:${LD_LIBRARY_PATH}
-
-# LAMP specific variables
-export LAMP_EXPERIMENTS=${HOME}/projects/LAMP_benchmark
-export LAMP_REPS=20
-export LAMP_m=3000
-export LAMP_k=550
-export LAMP_n=3000
-export LAMP_tr_n=80
-export LAMP_rhs_small=100
-export LAMP_rhs_large=6000
-export LAMP_p_n=1500
-export LAMP_OUTPUT_DIR="${LAMP_EXPERIMENTS}/results/"
-export LAMP_L3_CACHE_SIZE="7500000"
+Create a symbolic link `${HOME}/.zshrc.lamp` pointing to `scripts/lamp_env.zsh`.
 
 # Octave
 export octave="${LOCAL_INSTALL_DIR}/bin/octave-cli"
